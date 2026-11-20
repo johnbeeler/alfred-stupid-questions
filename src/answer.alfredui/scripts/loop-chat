@@ -1,0 +1,130 @@
+#!/usr/bin/osascript -l JavaScript
+
+// Pulse script. Polls stream.txt while the answer is being written (the chat
+// shows a typing indicator meanwhile) and delivers the answer as one bubble
+// when it is complete. Stops the pulse when the answer ends for any reason.
+
+ObjC.import("signal")
+
+// Helpers
+function envVar(varName) {
+  return $.NSProcessInfo
+    .processInfo
+    .environment
+    .objectForKey(varName).js
+}
+
+function readFile(path) {
+  return $.NSString.stringWithContentsOfFileEncodingError(path, $.NSUTF8StringEncoding, undefined).js
+}
+
+function writeFile(path, text) {
+  $(text).writeToFileAtomicallyEncodingError(path, true, $.NSUTF8StringEncoding, undefined)
+}
+
+function removeFile(path) {
+  $.NSFileManager.defaultManager.removeItemAtPathError(path, undefined)
+}
+
+function fileModified(path) {
+  const attributes = $.NSFileManager.defaultManager.attributesOfItemAtPathError(path, undefined)
+  if (attributes.isNil()) return undefined
+  return attributes.js["NSFileModificationDate"].js.getTime()
+}
+
+// undefined when unknown (pid not written yet)
+function requestRunning(pidFile) {
+  const pid = parseInt(readFile(pidFile))
+  if (isNaN(pid)) return undefined
+  return $.kill(pid, 0) === 0
+}
+
+function parseStream(streamString) {
+  const lines = streamString
+    .split("\n")
+    .map(line => line.replace(/^data: ?/, "").trim())
+    .filter(line => line)
+
+  const chunks = lines.flatMap(line => { try { return JSON.parse(line) } catch { return [] } })
+
+  return {
+    text: chunks.map(chunk => chunk?.choices?.[0]?.delta?.content ?? "").join(""),
+    finished: lines.includes("[DONE]") || chunks.some(chunk => chunk?.choices?.[0]?.finish_reason)
+  }
+}
+
+// Main
+function run() {
+  const { renderPage, soundFor } = eval(readFile("scripts/lib.js"))
+
+  const cacheDir = envVar("alfred_workflow_cache")
+  const chatFile = `${cacheDir}/chat.json`
+  const streamFile = `${cacheDir}/stream.txt`
+  const pidFile = `${cacheDir}/pid.txt`
+  const stopStreaming = envVar("stop_streaming") === "1"
+  const timeoutSeconds = parseInt(envVar("timeout_seconds")) || 10
+
+  const chat = JSON.parse(readFile(chatFile) || "[]")
+  const streamString = readFile(streamFile) || ""
+
+  // answer: what the model wrote, possibly cut short or empty
+  // note: small line under the chat explaining what went wrong, if anything
+  function finish(answer, note) {
+    const pid = parseInt(readFile(pidFile))
+    if (!isNaN(pid)) $.kill(pid, $.SIGTERM)
+    removeFile(pidFile)
+    removeFile(streamFile)
+
+    const answered = answer.trim().length > 0
+    const withAnswer = chat.concat({ role: "assistant", content: answer, time: Date.now() })
+
+    // Keep the exchange for follow-ups, or drop the unanswered question
+    writeFile(chatFile, JSON.stringify(answered ? withAnswer : chat.slice(0, -1)))
+
+    return JSON.stringify({
+      pulse: { interval: 0 },
+      sound: soundFor(answered ? "receive" : "error"),
+      variables: answered ? { stop_streaming: false, last_response: answer } : { stop_streaming: false },
+      update: { ids: {
+        chatView: { text: renderPage(answered ? withAnswer : chat, { failed: !answered, note: note }) },
+        submitPromptButton: {
+          image: { type: "symbol", src: "arrow.up.circle.fill" },
+          events: [{ triggers: "actioned", action: "{var:submit_prompt}" }]
+        },
+        promptField: { enabled: true, focus: true, text: "" }
+      }}
+    })
+  }
+
+  // If the whole response is one JSON object, it is an error from the API
+  if (streamString.trimStart().startsWith("{")) {
+    try {
+      const error = JSON.parse(streamString)["error"]
+      const errorMessage = typeof error === "string" ? error : error["message"]
+      if (errorMessage) return finish("", errorMessage)
+    } catch {}
+
+    // Incomplete JSON may still be arriving
+    if (requestRunning(pidFile) !== false) return
+    return finish("", streamString.trim().slice(0, 500))
+  }
+
+  const response = parseStream(streamString)
+
+  if (response.finished) return finish(response.text)
+
+  if (stopStreaming) return finish(response.text, "Interrupted")
+
+  // The request ended without finishing the answer
+  if (requestRunning(pidFile) === false) {
+    if (response.text.length > 0) return finish(response.text, "Connection lost")
+    return finish("", streamString.trim().slice(0, 500) || "No response. Check the API Endpoint in the workflow configuration.")
+  }
+
+  // Nothing new for a while, connection stalled
+  const lastActivity = fileModified(streamFile) ?? fileModified(chatFile) ?? 0
+  const stalled = new Date().getTime() - lastActivity > timeoutSeconds * 1000
+  if (stalled) return finish(response.text, "Connection stalled")
+
+  // Still typing: nothing to redraw until the answer is complete
+}

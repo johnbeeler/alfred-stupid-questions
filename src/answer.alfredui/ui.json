@@ -1,0 +1,368 @@
+{
+  "log": {
+    "level": "info",
+    "internal": true
+  },
+  "iconpath": "../icon.png",
+  "variablesconfig": {
+    "question": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "api_key": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "model_id": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "system_prompt": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "timeout_seconds": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "api_endpoint": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "stop_streaming": {
+      "default": false,
+      "scriptenv": true
+    },
+    "chat_theme": {
+      "src": "variable",
+      "scriptenv": true
+    },
+    "play_sounds": {
+      "src": "variable",
+      "scriptenv": true
+    }
+  },
+  "variables": {
+    "last_response": "",
+    "submit_prompt": [
+      {
+        "type": "script",
+        "src": "scripts/prepare-for-streaming",
+        "args": [
+          "{value:promptField.text}"
+        ]
+      },
+      {
+        "type": "script",
+        "async": true,
+        "src": "scripts/submit-prompt"
+      }
+    ]
+  },
+  "pulse": {
+    "interval": 0,
+    "intervalmode": "delay",
+    "src": "scripts/loop-chat"
+  },
+  "window": {
+    "title": "Stupid Questions",
+    "titlevisibility": false,
+    "titlebarappearstransparent": true,
+    "fullsizecontentview": true,
+    "toolbar": {
+      "type": "unified"
+    },
+    "blur": true,
+    "movablebybackground": true,
+    "fullscreenable": false,
+    "size": {
+      "width": 440,
+      "height": 560
+    },
+    "minsize": {
+      "width": 340,
+      "height": 320
+    },
+    "root": {
+      "type": "view",
+      "layout": "border",
+      "background": {
+        "light": "#ffffff88",
+        "dark": "#00000066"
+      },
+      "components": [
+        {
+          "constraints": {
+            "region": "top",
+            "size": {
+              "height": 52
+            }
+          },
+          "type": "view",
+          "layout": "border",
+          "components": [
+            {
+              "constraints": {
+                "region": "left",
+                "size": {
+                  "width": 80
+                }
+              },
+              "type": "view",
+              "layout": "stack",
+              "components": [
+                {
+                  "id": "launcher",
+                  "type": "markdownarea",
+                  "hidden": true,
+                  "background": null,
+                  "events": [
+                    {
+                      "triggers": "launched",
+                      "action": [
+                        {
+                          "type": "json",
+                          "src": {
+                            "closeonescape": true
+                          }
+                        },
+                        {
+                          "type": "script",
+                          "src": "scripts/prepare-for-streaming",
+                          "args": [
+                            "--launch"
+                          ]
+                        },
+                        {
+                          "type": "script",
+                          "async": true,
+                          "src": "scripts/submit-prompt"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "constraints": {
+                "region": "centre",
+                "position": "centre",
+                "stretch": "horizontal"
+              },
+              "id": "headerLabel",
+              "type": "label",
+              "text": "Stupid Questions",
+              "textalign": "centre",
+              "font": {
+                "size": 13,
+                "weight": "semibold"
+              },
+              "colour": "labelColor",
+              "linebreak": "truncatemiddle"
+            },
+            {
+              "constraints": {
+                "region": "right",
+                "size": {
+                  "width": 80
+                }
+              },
+              "type": "view",
+              "layout": "border",
+              "padding": 12,
+              "components": [
+                {
+                  "constraints": {
+                    "region": "right",
+                    "position": "centre"
+                  },
+                  "type": "view",
+                  "layout": "inline",
+                  "direction": "horizontal",
+                  "spacing": 10,
+                  "components": [
+                    {
+                      "id": "themeButton",
+                      "type": "button",
+                      "text": "",
+                      "bordered": false,
+                      "font": {
+                        "size": 15
+                      },
+                      "image": {
+                        "type": "symbol",
+                        "src": "paintpalette"
+                      },
+                      "contenttintcolour": "secondaryLabelColor",
+                      "shortcut": "⌘T",
+                      "tooltip": "Next Theme ⌘T",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "script",
+                            "src": "scripts/cycle-theme"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "copyButton",
+                      "type": "button",
+                      "text": "",
+                      "bordered": false,
+                      "font": {
+                        "size": 15
+                      },
+                      "image": {
+                        "type": "symbol",
+                        "src": "doc.on.doc"
+                      },
+                      "contenttintcolour": "secondaryLabelColor",
+                      "shortcut": "⌘⇧C",
+                      "tooltip": "Copy Last Answer ⌘⇧C",
+                      "events": [
+                        {
+                          "triggers": "actioned",
+                          "action": {
+                            "type": "json",
+                            "src": {
+                              "copy": {
+                                "type": "text",
+                                "src": "{var:last_response}"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "constraints": {
+            "region": "centre"
+          },
+          "type": "view",
+          "layout": "border",
+          "background": {
+            "light": "#ffffff",
+            "dark": "#1e1e1e"
+          },
+          "components": [
+            {
+              "constraints": {
+                "region": "top",
+                "size": {
+                  "height": 1
+                }
+              },
+              "type": "view",
+              "background": "separatorColor",
+              "id": "dividerView"
+            },
+            {
+              "constraints": {
+                "region": "centre"
+              },
+              "id": "chatView",
+              "type": "webkitview",
+              "openlinksexternally": true,
+              "text": "<meta name=\"color-scheme\" content=\"light dark\"><style>body{background:#fff}@media(prefers-color-scheme:dark){body{background:#1e1e1e}}</style>"
+            }
+          ],
+          "id": "bodyView"
+        },
+        {
+          "constraints": {
+            "region": "bottom",
+            "size": {
+              "height": 54
+            }
+          },
+          "type": "view",
+          "layout": "stack",
+          "padding": 10,
+          "background": {
+            "light": "#ffffff",
+            "dark": "#1e1e1e"
+          },
+          "components": [
+            {
+              "type": "view",
+              "layout": "border",
+              "padding": 3,
+              "spacing": 4,
+              "cornerradius": 17,
+              "border": {
+                "width": 1,
+                "colour": "separatorColor"
+              },
+              "components": [
+                {
+                  "constraints": {
+                    "region": "centre",
+                    "position": "left",
+                    "stretch": "horizontal"
+                  },
+                  "id": "promptField",
+                  "type": "textfield",
+                  "placeholder": "Stupid Question",
+                  "bordered": false,
+                  "background": null,
+                  "focus": true,
+                  "focusring": false,
+                  "font": {
+                    "size": 14
+                  },
+                  "textinsets": {
+                    "horizontal": 10,
+                    "vertical": 4
+                  },
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": "{var:submit_prompt}"
+                    }
+                  ]
+                },
+                {
+                  "constraints": {
+                    "region": "right",
+                    "position": "centre"
+                  },
+                  "id": "submitPromptButton",
+                  "type": "button",
+                  "text": "",
+                  "bordered": false,
+                  "font": {
+                    "size": 22
+                  },
+                  "image": {
+                    "type": "symbol",
+                    "src": "arrow.up.circle.fill"
+                  },
+                  "contenttintcolour": "systemBlueColor",
+                  "tooltip": "Send ↩",
+                  "events": [
+                    {
+                      "triggers": "actioned",
+                      "action": "{var:submit_prompt}"
+                    }
+                  ]
+                }
+              ],
+              "id": "pillView"
+            }
+          ],
+          "id": "composerView"
+        }
+      ],
+      "id": "rootView"
+    }
+  }
+}

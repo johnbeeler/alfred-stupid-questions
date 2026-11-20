@@ -1,0 +1,69 @@
+#!/usr/bin/osascript -l JavaScript
+
+// Runs asynchronously after prepare-for-streaming.
+// Sends the pending question (last "user" message in chat.json) to the API
+// and streams the reply into stream.txt, which loop-chat polls.
+
+function envVar(varName) {
+  return $.NSProcessInfo
+    .processInfo
+    .environment
+    .objectForKey(varName).js
+}
+
+function writeFile(path, text) {
+  $.NSFileManager.defaultManager.createDirectoryAtPathWithIntermediateDirectoriesAttributesError(
+    $(path).stringByDeletingLastPathComponent.js, true, undefined, undefined)
+
+  $(text).writeToFileAtomicallyEncodingError(path, true, $.NSUTF8StringEncoding, undefined)
+}
+
+function readChat(path) {
+  const chatString = $.NSString.stringWithContentsOfFileEncodingError(path, $.NSUTF8StringEncoding, undefined).js || "[]"
+  return JSON.parse(chatString)
+}
+
+function startStream(apiEndpoint, apiKey, modelId, messages, streamFile, pidStreamFile, timeoutSeconds) {
+  writeFile(streamFile, "") // Create empty file (and the cache folder)
+
+  const task = $.NSTask.alloc.init
+  const stdout = $.NSPipe.pipe
+
+  task.executableURL = $.NSURL.fileURLWithPath("/usr/bin/curl")
+  task.arguments = [
+    apiEndpoint,
+    "--speed-limit", "0", "--speed-time", timeoutSeconds.toString(), // Abort stalled connection after a few seconds
+    "--silent", "--no-buffer",
+    "--header", "Content-Type: application/json",
+    "--header", `Authorization: Bearer ${apiKey}`,
+    "--data", JSON.stringify({ model: modelId, messages: messages, stream: true }),
+    "--output", streamFile
+  ]
+
+  task.standardOutput = stdout
+  task.launchAndReturnError(false)
+  writeFile(pidStreamFile, task.processIdentifier.toString())
+}
+
+function run() {
+  const cacheDir = envVar("alfred_workflow_cache")
+  const timeoutSeconds = parseInt(envVar("timeout_seconds")) || 10
+  const apiKey = envVar("api_key") || "dummy-key"
+  const apiEndpoint = envVar("api_endpoint")
+  const modelId = envVar("model_id")
+  const systemPrompt = (envVar("system_prompt") || "").trim()
+
+  const chat = readChat(`${cacheDir}/chat.json`)
+
+  // prepare-for-streaming rejected the prompt, so there is nothing to send
+  if (chat.length === 0 || chat[chat.length - 1].role !== "user") return
+
+  // Only role and content go to the API (messages also carry a timestamp)
+  const history = chat.map(message => ({ role: message.role, content: message.content }))
+
+  const messages = systemPrompt.length > 0
+    ? [{ role: "system", content: systemPrompt }].concat(history)
+    : history
+
+  startStream(apiEndpoint, apiKey, modelId, messages, `${cacheDir}/stream.txt`, `${cacheDir}/pid.txt`, timeoutSeconds)
+}

@@ -1,0 +1,89 @@
+# Stupid Questions
+
+An [Alfred 6](https://www.alfredapp.com/) workflow for questions that aren't worth opening a chat app for. Type `sq`, ask, read the answer, close the window. Nothing is saved.
+
+It also dresses the chat up as 28 different things, from Messages to a pager.
+
+| | | |
+|---|---|---|
+| ![Messages](screenshots/messages.png) | ![AIM](screenshots/aim.png) | ![Neon](screenshots/neon.png) |
+| ![BBS](screenshots/bbs.png) | ![WarGames](screenshots/wargames.png) | ![The Matrix](screenshots/matrix.png) |
+| ![Nokia SMS](screenshots/nokia.png) | ![Teletext](screenshots/teletext.png) | ![Clippy](screenshots/clippy.png) |
+| ![Prodigy](screenshots/prodigy.png) | ![ImagiNation Network](screenshots/imagination.png) | |
+
+The screenshots show the chat area only. In Alfred the title bar and input field are recoloured to match each theme.
+
+## Install
+
+1. Download `Stupid Questions.alfredworkflow` from the [latest release](https://github.com/johnbeeler/alfred-stupid-questions/releases/latest).
+2. Double-click it.
+3. Fill in the configuration (below).
+
+It needs Alfred 6 with the Powerpack, because the window is built with the Alfred UI toolkit.
+
+## Setup
+
+The workflow talks to any service with an OpenAI-style *chat completions* endpoint.
+
+| Setting | What to enter |
+|---|---|
+| API Endpoint | The chat completions address, such as `https://api.openai.com/v1/chat/completions`, `https://api.anthropic.com/v1/chat/completions`, `https://openrouter.ai/api/v1/chat/completions`, or `http://localhost:11434/v1/chat/completions` for Ollama |
+| API Key | Your key for that service. Leave it empty for local models |
+| Model ID | The exact model name. A small, fast model suits this best |
+| Keyword | `sq` by default |
+| Theme | Any of the themes below, or *Random each time* |
+| Sounds | Untick for silence |
+| External | Open in its own window, or inside Alfred's |
+| Instructions | The system prompt. The default asks for the shortest possible answer |
+| Timeout | Seconds to wait before giving up |
+
+## Use
+
+- `sq why is the sky blue` and Return. The answer arrives as a message.
+- Type in the field at the bottom for a follow-up. The conversation lasts until you close the window.
+- **⌘T** switches the open window to the next theme.
+- **⌘⇧C** copies the last answer.
+
+## Themes
+
+| Kind | Themes |
+|---|---|
+| Bubbles | Messages, Neon, Rainbow, Skype, BlackBerry Messenger |
+| Instant messengers | AIM, ICQ, MSN Messenger, Yahoo! Messenger, Google Talk, MySpace IM |
+| Chat rooms and services | AOL Chat Room, IRC, BBS, Prodigy, CompuServe CB, ImagiNation Network, Neopets, RuneScape |
+| Terminals | Unix talk, WarGames (WOPR), Alien (MU/TH/UR 6000), The Matrix, Text Adventure |
+| Devices and oddities | Nokia SMS, Pager, Teletext, Clippy (Windows 95) |
+
+WarGames, MU/TH/UR, The Matrix and CompuServe get a CRT treatment: scanlines, glow, flicker, and answers that appear one character at a time.
+
+The pager shows only the newest message, on one scrolling line. That is the joke.
+
+## Sounds
+
+No sound files are included. A theme is silent unless it has sounds of its own. The one exception is Messages, which plays the send and receive sounds that already ship with macOS.
+
+To give a theme sounds, open:
+
+`~/Library/Application Support/Alfred/Workflow Data/com.stupidqs.alfredworkflow/sounds/`
+
+There is one folder per theme (created the first time you ask a question). Put `send`, `receive` or `error` files in it, as wav, mp3, m4a, aiff or caf. They survive reinstalling the workflow.
+
+## Adding a theme
+
+A theme is one entry in `THEMES` in [`src/answer.alfredui/scripts/lib.js`](src/answer.alfredui/scripts/lib.js) and one block of CSS in [`src/answer.alfredui/chat.css`](src/answer.alfredui/chat.css). The comments at the top of `THEMES` list the options. Add it to the Theme popup in `src/info.plist` too.
+
+Run `./build.sh` to package `src/` into `Stupid Questions.alfredworkflow`.
+
+## How it works
+
+The chat is a web view inside an Alfred UI window. Scripts in `src/answer.alfredui/scripts/` send the question with `curl`, poll the streamed reply, and redraw the page when the answer is complete. The conversation lives in the workflow's cache folder and is wiped at each launch.
+
+## Credits and disclaimers
+
+- Based on [Brain Outsourcing](https://github.com/alfredapp/brain-outsourcing-workflow) by Vítor Galvão / Running with Crayons Ltd, used under the BSD 3-Clause licence. The icon is from that workflow.
+- The themes are affectionate imitations made from colours, fonts and layout. They contain no original artwork, logos, fonts or sounds. All product names belong to their owners, and this project is not affiliated with or endorsed by any of them.
+- Built with [Claude Code](https://claude.com/claude-code).
+
+## Licence
+
+BSD 3-Clause. See [LICENSE](LICENSE).

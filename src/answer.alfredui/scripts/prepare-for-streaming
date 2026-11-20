@@ -1,0 +1,77 @@
+#!/usr/bin/osascript -l JavaScript
+
+// Runs synchronously before submit-prompt.
+// Called with "--launch" when the window opens (question comes from the
+// keyword, and any previous conversation is thrown away), or with the
+// prompt field text for a follow-up.
+
+function envVar(varName) {
+  return $.NSProcessInfo
+    .processInfo
+    .environment
+    .objectForKey(varName).js
+}
+
+function readFile(path) {
+  return $.NSString.stringWithContentsOfFileEncodingError(path, $.NSUTF8StringEncoding, undefined).js
+}
+
+function writeFile(path, text) {
+  $.NSFileManager.defaultManager.createDirectoryAtPathWithIntermediateDirectoriesAttributesError(
+    $(path).stringByDeletingLastPathComponent.js, true, undefined, undefined)
+
+  $(text).writeToFileAtomicallyEncodingError(path, true, $.NSUTF8StringEncoding, undefined)
+}
+
+function removeFile(path) {
+  $.NSFileManager.defaultManager.removeItemAtPathError(path, undefined)
+}
+
+function run(argv) {
+  const { renderPage, windowUpdate, mergeIds, setTheme, soundFor, prepareSoundsFolder } = eval(readFile("scripts/lib.js"))
+
+  const launching = argv[0] === "--launch"
+  const prompt = ((launching ? envVar("question") : argv[0]) || "").trim()
+  const cacheDir = envVar("alfred_workflow_cache")
+  const chatFile = `${cacheDir}/chat.json`
+
+  // Nothing is kept between launches
+  if (launching) {
+    removeFile(chatFile)
+    removeFile(`${cacheDir}/stream.txt`)
+    removeFile(`${cacheDir}/pid.txt`)
+    setTheme(envVar("chat_theme") || "messages")
+    prepareSoundsFolder()
+  }
+
+  // Dress the window for the theme when it opens
+  const windowIds = launching ? windowUpdate() : {}
+
+  if (prompt.length === 0) {
+    if (!launching) return JSON.stringify({}) // Nothing typed, nothing to do
+
+    return JSON.stringify({ update: { ids: mergeIds(windowIds, {
+      chatView: { text: renderPage([]) },
+      promptField: { focus: true }
+    })}})
+  }
+
+  const chat = JSON.parse(readFile(chatFile) || "[]").concat({ role: "user", content: prompt, time: Date.now() })
+  writeFile(chatFile, JSON.stringify(chat))
+
+  return JSON.stringify({
+    pulse: { interval: 0.1 },
+    sound: soundFor("send"),
+    update: { ids: mergeIds(windowIds, {
+      chatView: { text: renderPage(chat, { typing: true }) },
+      submitPromptButton: {
+        image: { type: "symbol", src: "stop.circle.fill" },
+        events: [{
+          triggers: "actioned",
+          action: { variables: { stop_streaming: true } }
+        }]
+      },
+      promptField: { enabled: false, text: "" }
+    })}
+  })
+}

@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.stupidqs.alfredworkflow</string>
+	<key>connections</key>
+	<dict>
+		<key>A1000000-0000-4000-8000-000000000001</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<true/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000002</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000003</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000004</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000004</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000005</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>sourceoutputuid</key>
+				<string>A1000000-0000-4000-8000-0000000000E1</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000007</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000005</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000006</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000006</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000007</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>johnbeeler</string>
+	<key>description</key>
+	<string>Ask a quick question, get a quick answer, move on</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Stupid Questions</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>{var:chat_keyword}</string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>{const:alfred_workflow_description}</string>
+				<key>text</key>
+				<string>{const:alfred_workflow_name}</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000001</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>0</integer>
+				<key>hotmod</key>
+				<integer>0</integer>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000002</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argument</key>
+				<string>{query}</string>
+				<key>passthroughargument</key>
+				<false/>
+				<key>variables</key>
+				<dict>
+					<key>question</key>
+					<string>{query}</string>
+				</dict>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.argument</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000003</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>conditions</key>
+				<array>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:launch_external}</string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>5</integer>
+						<key>matchstring</key>
+						<string></string>
+						<key>outputlabel</key>
+						<string>External</string>
+						<key>uid</key>
+						<string>A1000000-0000-4000-8000-0000000000E1</string>
+					</dict>
+				</array>
+				<key>elselabel</key>
+				<string>Internal</string>
+				<key>hideelse</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.conditional</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000004</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>unstackview</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.hidealfred</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000005</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>json</key>
+				<string>{
+  "alfredworkflow" : {
+    "config" : {
+      "launchmode" : 1
+    }
+  }
+}</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.json</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000006</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>launchmode</key>
+				<integer>0</integer>
+				<key>path</key>
+				<string>answer.alfredui</string>
+				<key>stackview</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.userinterface.alfredui</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000007</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Setup
+
+Configure your LLM in the [Workflow’s Configuration](https://www.alfredapp.com/help/workflows/user-configuration/). The fields are the same as in Brain Outsourcing.
+
+`API Endpoint` is the *chat completions* address of your service. Common values:
+
+| Provider         | Endpoint |
+| ---------------- | -------- |
+| OpenAI/ChatGPT   | https://api.openai.com/v1/chat/completions |
+| Anthropic/Claude | https://api.anthropic.com/v1/chat/completions |
+| Google/Gemini    | https://generativelanguage.googleapis.com/v1beta/openai/chat/completions |
+| OpenRouter       | https://openrouter.ai/api/v1/chat/completions |
+| Ollama           | http://localhost:11434/v1/chat/completions |
+| LM Studio        | http://localhost:1234/v1/chat/completions |
+
+`API Key` is the key from that service. Leave it empty for local models.
+
+`Model ID` is the exact model name. A small, fast model suits this workflow.
+
+## Usage
+
+Type `sq` followed by a question and press Return. A small chat window opens and the answer arrives as a message.
+
+* Type in the field at the bottom to ask a follow-up.
+* Press ⌘⇧C to copy the last answer.
+* Press ⌘T to switch theme for the open window. Set the theme for new windows in the configuration.
+* Close the window when you are done.
+
+## Sounds
+
+A theme plays sounds only when it has real ones. Messages uses its own send and receive sounds, which ship with macOS. Every other theme is silent until you add files for it.
+
+To add sounds for a theme, open the sounds folder:
+
+`~/Library/Application Support/Alfred/Workflow Data/com.stupidqs.alfredworkflow/sounds/`
+
+It has one folder per theme. Put `send.wav`, `receive.wav` or `error.wav` in a theme's folder (mp3, m4a, aiff and caf also work). The folder is created the first time you ask a question, and it survives reinstalling the workflow.
+
+Nothing is saved. Each launch starts from scratch.
+
+Configure the [Hotkey](https://www.alfredapp.com/help/workflows/triggers/hotkey/) to open an empty question window.</string>
+	<key>uidata</key>
+	<dict>
+		<key>A1000000-0000-4000-8000-000000000001</key>
+		<dict>
+			<key>xpos</key>
+			<real>85</real>
+			<key>ypos</key>
+			<real>85</real>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000002</key>
+		<dict>
+			<key>xpos</key>
+			<real>85</real>
+			<key>ypos</key>
+			<real>230</real>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000003</key>
+		<dict>
+			<key>xpos</key>
+			<real>275</real>
+			<key>ypos</key>
+			<real>115</real>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000004</key>
+		<dict>
+			<key>xpos</key>
+			<real>385</real>
+			<key>ypos</key>
+			<real>105</real>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000005</key>
+		<dict>
+			<key>xpos</key>
+			<real>480</real>
+			<key>ypos</key>
+			<real>65</real>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000006</key>
+		<dict>
+			<key>xpos</key>
+			<real>550</real>
+			<key>ypos</key>
+			<real>65</real>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000007</key>
+		<dict>
+			<key>xpos</key>
+			<real>625</real>
+			<key>ypos</key>
+			<real>85</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Web address ending in /chat/completions</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>API Endpoint</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>api_endpoint</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>By default uses a dummy key for local models</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>API Key</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>api_key</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Specific model name ID</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Configure the model connection. A small, fast model works best.</string>
+			<key>label</key>
+			<string>Model ID</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>model_id</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>sq</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>chat_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>messages</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>Messages</string>
+						<string>messages</string>
+					</array>
+					<array>
+						<string>Neon</string>
+						<string>neon</string>
+					</array>
+					<array>
+						<string>Rainbow</string>
+						<string>rainbow</string>
+					</array>
+					<array>
+						<string>AIM</string>
+						<string>aim</string>
+					</array>
+					<array>
+						<string>ICQ</string>
+						<string>icq</string>
+					</array>
+					<array>
+						<string>MSN Messenger</string>
+						<string>msn</string>
+					</array>
+					<array>
+						<string>BlackBerry Messenger</string>
+						<string>bbm</string>
+					</array>
+					<array>
+						<string>MySpace IM</string>
+						<string>myspace</string>
+					</array>
+					<array>
+						<string>IRC</string>
+						<string>irc</string>
+					</array>
+					<array>
+						<string>BBS</string>
+						<string>bbs</string>
+					</array>
+					<array>
+						<string>Unix talk</string>
+						<string>talk</string>
+					</array>
+					<array>
+						<string>Yahoo! Messenger</string>
+						<string>yahoo</string>
+					</array>
+					<array>
+						<string>AOL Chat Room</string>
+						<string>aol</string>
+					</array>
+					<array>
+						<string>Google Talk</string>
+						<string>gtalk</string>
+					</array>
+					<array>
+						<string>Skype</string>
+						<string>skype</string>
+					</array>
+					<array>
+						<string>Nokia SMS</string>
+						<string>nokia</string>
+					</array>
+					<array>
+						<string>Pager</string>
+						<string>pager</string>
+					</array>
+					<array>
+						<string>ImagiNation Network</string>
+						<string>tsn</string>
+					</array>
+					<array>
+						<string>WarGames (WOPR)</string>
+						<string>wargames</string>
+					</array>
+					<array>
+						<string>Alien (MU/TH/UR 6000)</string>
+						<string>mother</string>
+					</array>
+					<array>
+						<string>The Matrix</string>
+						<string>matrix</string>
+					</array>
+					<array>
+						<string>Clippy (Windows 95)</string>
+						<string>clippy</string>
+					</array>
+					<array>
+						<string>Text Adventure</string>
+						<string>zork</string>
+					</array>
+					<array>
+						<string>Teletext</string>
+						<string>teletext</string>
+					</array>
+					<array>
+						<string>Prodigy</string>
+						<string>prodigy</string>
+					</array>
+					<array>
+						<string>CompuServe CB</string>
+						<string>compuserve</string>
+					</array>
+					<array>
+						<string>Neopets</string>
+						<string>neopets</string>
+					</array>
+					<array>
+						<string>RuneScape</string>
+						<string>runescape</string>
+					</array>
+					<array>
+						<string>Random each time</string>
+						<string>random</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>How the chat looks. Press ⌘T in the window to try the next one.</string>
+			<key>label</key>
+			<string>Theme</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>chat_theme</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Play send and receive sounds</string>
+			</dict>
+			<key>description</key>
+			<string>Themes are silent unless they have sound files. Add them to the sounds folder (see the About page).</string>
+			<key>label</key>
+			<string>Sounds</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>play_sounds</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Open in a separate window</string>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>External</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>launch_external</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>Answer in as few words as possible. Lead with the answer itself. No preamble, no caveats, no follow-up questions. Use a short list or code block only when the answer needs one.</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+				<key>verticalsize</key>
+				<integer>3</integer>
+			</dict>
+			<key>description</key>
+			<string>Sent with every question to keep answers short.</string>
+			<key>label</key>
+			<string>Instructions</string>
+			<key>type</key>
+			<string>textarea</string>
+			<key>variable</key>
+			<string>system_prompt</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>defaultvalue</key>
+				<integer>10</integer>
+				<key>markercount</key>
+				<integer>6</integer>
+				<key>maxvalue</key>
+				<integer>30</integer>
+				<key>minvalue</key>
+				<integer>5</integer>
+				<key>onlystoponmarkers</key>
+				<true/>
+				<key>showmarkers</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>How many seconds to wait before giving up the connection.</string>
+			<key>label</key>
+			<string>Timeout</string>
+			<key>type</key>
+			<string>slider</string>
+			<key>variable</key>
+			<string>timeout_seconds</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/johnbeeler/alfred-stupid-questions</string>
+</dict>
+</plist>

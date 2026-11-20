@@ -1,0 +1,10 @@
+.DS_Store
+.claude/
+
+# Not part of this project
+brain-outsourcing.alfredworkflow
+*.mp3
+*.wav
+
+# Built by build.sh, published on the releases page
+*.alfredworkflow
