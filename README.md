@@ -68,6 +68,16 @@ To give a theme sounds, open:
 
 There is one folder per theme (created the first time you ask a question). Put `send`, `receive` or `error` files in it, as wav, mp3, m4a, aiff or caf. They survive reinstalling the workflow.
 
+### AIM and ICQ sounds
+
+[`get-sounds.sh`](get-sounds.sh) downloads the classic AIM and ICQ send and receive sounds into the right folders for you. Run it in Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/johnbeeler/alfred-stupid-questions/main/get-sounds.sh | bash
+```
+
+The sounds come from [AIM and ICQ Sounds for Pidgin](https://github.com/Xylemon/AIM-and-ICQ-Sounds-for-Pidgin), not from this project. They belong to their original owners and are for your own personal use. Any sounds you have already added are kept.
+
 ## Adding a theme
 
 A theme is one entry in `THEMES` in [`src/answer.alfredui/scripts/lib.js`](src/answer.alfredui/scripts/lib.js) and one block of CSS in [`src/answer.alfredui/chat.css`](src/answer.alfredui/chat.css). The comments at the top of `THEMES` list the options. Add it to the Theme popup in `src/info.plist` too.
