@@ -1,8 +1,8 @@
 # Stupid Questions
 
-An [Alfred 6](https://www.alfredapp.com/) workflow for questions that aren't worth opening a chat app for. Type `sq`, ask, read the answer, close the window. Nothing is saved.
+If you're like me, you have too many LLM windows open. They're bloated too; they take a long time to load. Enter "Stupid Questions," an Alfred 6 workflow that get an answer to your stupid question. Other than of course running through your chosen LLM (you'll use an API key for that), nothing is saved locally. My stupid questions are often "what is the name of the actor in that one space movie from the 90s" - questions I'd be embarrassed to remember that I asked. So, no logs.
 
-It also dresses the chat up as 28 different things, from Messages to a pager.
+In a spurt of nostalgia I decided to implement some winamp style skins for the window that homage various messaging apps (and tools) over the years. 
 
 | | | |
 |---|---|---|
@@ -11,15 +11,13 @@ It also dresses the chat up as 28 different things, from Messages to a pager.
 | ![Nokia SMS](screenshots/nokia.png) | ![Teletext](screenshots/teletext.png) | ![Clippy](screenshots/clippy.png) |
 | ![Prodigy](screenshots/prodigy.png) | ![ImagiNation Network](screenshots/imagination.png) | |
 
-The screenshots show the chat area only. In Alfred the title bar and input field are recoloured to match each theme.
-
 ## Install
 
 1. Download `Stupid Questions.alfredworkflow` from the [latest release](https://github.com/johnbeeler/alfred-stupid-questions/releases/latest).
 2. Double-click it.
 3. Fill in the configuration (below).
 
-It needs Alfred 6 with the Powerpack, because the window is built with the Alfred UI toolkit.
+It needs Alfred 6 with the Powerpack. The window is built with the Alfred UI toolkit.
 
 ## Setup
 
