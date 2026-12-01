@@ -15,7 +15,7 @@ function readFile(path) {
 }
 
 function run() {
-  const { renderPage, windowUpdate, mergeIds, setTheme } = eval(readFile("scripts/lib.js"))
+  const { renderPage, windowUpdate, mergeIds, setTheme, touchActivity } = eval(readFile("scripts/lib.js"))
 
   const cacheDir = envVar("alfred_workflow_cache")
   const chat = JSON.parse(readFile(`${cacheDir}/chat.json`) || "[]")
@@ -24,6 +24,7 @@ function run() {
   const waiting = chat.length > 0 && chat[chat.length - 1].role === "user"
 
   setTheme("next")
+  touchActivity()
 
   return JSON.stringify({ update: { ids: mergeIds(windowUpdate(), {
     chatView: { text: renderPage(chat, { typing: waiting }) }

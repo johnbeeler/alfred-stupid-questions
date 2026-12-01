@@ -28,7 +28,7 @@ function removeFile(path) {
 }
 
 function run(argv) {
-  const { renderPage, windowUpdate, mergeIds, setTheme, soundFor, prepareSoundsFolder } = eval(readFile("scripts/lib.js"))
+  const { renderPage, windowUpdate, mergeIds, setTheme, soundFor, prepareSoundsFolder, touchActivity, idlePulse } = eval(readFile("scripts/lib.js"))
 
   const launching = argv[0] === "--launch"
   const prompt = ((launching ? envVar("question") : argv[0]) || "").trim()
@@ -44,13 +44,16 @@ function run(argv) {
     prepareSoundsFolder()
   }
 
+  // Opening the window or sending a question restarts the auto-close clock
+  if (launching || prompt.length > 0) touchActivity()
+
   // Dress the window for the theme when it opens
   const windowIds = launching ? windowUpdate() : {}
 
   if (prompt.length === 0) {
     if (!launching) return JSON.stringify({}) // Nothing typed, nothing to do
 
-    return JSON.stringify({ update: { ids: mergeIds(windowIds, {
+    return JSON.stringify({ pulse: idlePulse(), update: { ids: mergeIds(windowIds, {
       chatView: { text: renderPage([]) },
       promptField: { focus: true }
     })}})

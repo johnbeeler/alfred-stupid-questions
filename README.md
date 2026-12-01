@@ -1,17 +1,14 @@
 # Stupid Questions
 
-An [Alfred 6](https://www.alfredapp.com/) workflow for questions that aren't worth opening a chat app for. Type `sq`, ask, read the answer, close the window. Nothing is saved.
+If you're like me, you have too many LLM windows open. They're bloated too; they take a long time to load. Enter "Stupid Questions," an Alfred 6 workflow that gets an answer to your stupid question. Other than of course running through your chosen LLM (you'll use an API key for that), nothing is saved locally. My stupid questions are often "what is the name of the actor in that one space movie from the 90s" - questions I'd be embarrassed to remember that I asked. So, no logs.
 
-It also dresses the chat up as 28 different things, from Messages to a pager.
+In a spurt of nostalgia I decided to implement some winamp style skins for the window that homage various messaging apps (and tools) over the years. 
 
 | | | |
 |---|---|---|
-| ![Messages](screenshots/messages.png) | ![AIM](screenshots/aim.png) | ![Neon](screenshots/neon.png) |
-| ![BBS](screenshots/bbs.png) | ![WarGames](screenshots/wargames.png) | ![The Matrix](screenshots/matrix.png) |
-| ![Nokia SMS](screenshots/nokia.png) | ![Teletext](screenshots/teletext.png) | ![Clippy](screenshots/clippy.png) |
-| ![Prodigy](screenshots/prodigy.png) | ![ImagiNation Network](screenshots/imagination.png) | |
-
-The screenshots show the chat area only. In Alfred the title bar and input field are recoloured to match each theme.
+| ![Messages](screenshots/messages.png) | ![AIM](screenshots/aim.png) | ![IRC](screenshots/irc.png) |
+| ![BBS](screenshots/bbs.png) | ![WarGames](screenshots/wargames.png) | ![Nokia SMS](screenshots/nokia.png) |
+| ![Neopets](screenshots/neopets.png) | ![RuneScape](screenshots/runescape.png) | |
 
 ## Install
 
@@ -19,7 +16,7 @@ The screenshots show the chat area only. In Alfred the title bar and input field
 2. Double-click it.
 3. Fill in the configuration (below).
 
-It needs Alfred 6 with the Powerpack, because the window is built with the Alfred UI toolkit.
+It needs Alfred 6 with the Powerpack. The window is built with the Alfred UI toolkit.
 
 ## Setup
 
@@ -34,6 +31,7 @@ The workflow talks to any service with an OpenAI-style *chat completions* endpoi
 | Theme | Any of the themes below, or *Random each time* |
 | Sounds | Untick for silence |
 | External | Open in its own window, or inside Alfred's |
+| Auto-close | Minutes of no use before the window closes itself. 10 by default, 0 to keep it open |
 | Instructions | The system prompt. The default asks for the shortest possible answer |
 | Timeout | Seconds to wait before giving up |
 
@@ -41,6 +39,7 @@ The workflow talks to any service with an OpenAI-style *chat completions* endpoi
 
 - `sq why is the sky blue` and Return. The answer arrives as a message.
 - Type in the field at the bottom for a follow-up. The conversation lasts until you close the window.
+- The field holds about three lines. Return sends; ⌥Return or ⇧Return starts a new line.
 - **⌘T** switches the open window to the next theme.
 - **⌘⇧C** copies the last answer.
 
@@ -50,7 +49,8 @@ The workflow talks to any service with an OpenAI-style *chat completions* endpoi
 |---|---|
 | Bubbles | Messages, Neon, Rainbow, Skype, BlackBerry Messenger |
 | Instant messengers | AIM, ICQ, MSN Messenger, Yahoo! Messenger, Google Talk, MySpace IM |
-| Chat rooms and services | AOL Chat Room, IRC, BBS, Prodigy, CompuServe CB, ImagiNation Network, Neopets, RuneScape |
+| Chat rooms and services | AOL Chat Room, IRC, BBS, Prodigy, CompuServe CB, Usenet, Omegle, The Palace, Comic Chat |
+| Games | Battle.net, RuneScape, Neopets, Quake Console |
 | Terminals | Unix talk, WarGames (WOPR), Alien (MU/TH/UR 6000), The Matrix, Text Adventure |
 | Devices and oddities | Nokia SMS, Pager, Teletext, Clippy (Windows 95) |
 
@@ -92,6 +92,7 @@ The chat is a web view inside an Alfred UI window. Scripts in `src/answer.alfred
 
 - Based on [Brain Outsourcing](https://github.com/alfredapp/brain-outsourcing-workflow) by Vítor Galvão / Running with Crayons Ltd, used under the BSD 3-Clause licence. The icon is from that workflow.
 - The themes are affectionate imitations made from colours, fonts and layout. They contain no original artwork, logos, fonts or sounds. All product names belong to their owners, and this project is not affiliated with or endorsed by any of them.
+- The Quake console theme uses [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), included under the SIL Open Font License.
 - Built with [Claude Code](https://claude.com/claude-code).
 
 ## Licence

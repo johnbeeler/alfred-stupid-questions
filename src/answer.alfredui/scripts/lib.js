@@ -74,7 +74,23 @@
       style: "log", typing: "text", clock: 12,
       me: "You", them: () => "SmarterChild",
       title: () => "SmarterChild - Instant Message",
-      banner: () => "SmarterChild's Warning Level: 0%",
+      banner: () => "<span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>I</u>nsert</span><span><u>P</u>eople</span>",
+      intro: () => ["SmarterChild is online."],
+      // The button row, then the text formatting strip that sits on top of the input field
+      footer: () => [
+        '<div class="buttons">',
+        '<span><i>⚡</i><u>W</u>arn</span><span><i>🚫</i><u>B</u>lock</span>',
+        '<span class="gap"></span>',
+        '<span><i>👤</i>Add <u>B</u>uddy</span><span><i>🎤</i><u>T</u>alk</span><span><i>🪪</i>Get <u>I</u>nfo</span>',
+        '<span class="meter"><b></b>Warning: 0%</span>',
+        '</div>',
+        '<div class="format">',
+        '<span class="fg">A</span><span class="bg">A</span><em></em>',
+        '<span class="small">A</span><span>A</span><span class="big">A</span><em></em>',
+        '<span><b>B</b></span><span><i>I</i></span><span><u>U</u></span><em></em>',
+        '<span class="link">link</span><span>🖼</span><span>🙂</span>',
+        '</div>'
+      ].join(""),
       window: {
         dark: false, bar: xpBar, barText: "#ffffff",
         bg: "#ece9d8", text: "#000000", muted: "#ffffffcc",
@@ -365,24 +381,131 @@
       }
     },
 
-    // ImagiNation Network (earlier The Sierra Network): a purple lobby with name
-    // buttons along the top, a portrait panel and button stack on the right,
-    // and a grey chat box
-    tsn: {
-      style: "log", typing: "text", clock: 12,
+    // render: builds a message's body itself, given (message, index, messages)
+    // banner also receives the page options (typing, failed) as a third argument
+
+    // Microsoft Comic Chat: every message is a comic panel with a character and a balloon
+    comicchat: {
+      style: "log", typing: "dots", clock: 12,
       me: "You", them: model => model,
-      title: () => "The Stupid Question Inn",
-      banner: model => `<span>You</span><span class="sel">${model}</span><span class="count">웃= 2</span>`,
-      footer: model => [
-        '<div class="portrait">🧙</div>',
-        `<div class="info"><b>${model}</b><br>Oracle<br>Lv 71 Wizard<br>Harmony</div>`,
-        '<div class="btn">POSTS</div><div class="btn">SORT</div><div class="btn">SHOW SORT</div><div class="btn">OPTIONS</div><div class="btn">MAIN GATE</div>'
-      ].join(""),
-      intro: () => ["Welcome to The Stupid Question Inn."],
+      title: () => "Comic Chat - #stupid_questions",
+      intro: model => [`STUPID QUESTIONS · starring You and ${model}`],
       window: {
-        dark: false, bar: "#6a4ab0", barText: "#ffffff",
-        bg: "#9a78d0", text: "#000000", muted: "#ffffffcc",
-        border: "#3c2870", accent: "#3c2870", radius: 0, mono: false, field: "#c8c0c8"
+        dark: false, bar: "#000080", barText: "#ffffff",
+        bg: "#c0c0c0", text: "#000000", muted: "#ffffffcc",
+        border: "#000000", accent: "#000080", radius: 0, mono: false, field: "#ffffff"
+      }
+    },
+
+    // Battle.net as it looked from StarCraft and Diablo II
+    battlenet: {
+      style: "log", typing: "none", clock: 12,
+      me: "You", them: model => model,
+      title: () => "Battle.net",
+      banner: () => "<span>Channel: Stupid Questions</span><span>2</span>",
+      footer: () => ["Send", "Whisper", "Channel", "Friends", "Create", "Join"].map(label => `<span>${label}</span>`).join(""),
+      intro: () => ["Welcome to Battle.net!", "This server is hosted by Stupid Questions.", "Joining channel: Stupid Questions"],
+      window: {
+        dark: true, bar: "#000820", barText: "#7fd4ff",
+        bg: "#00061c", text: "#ffffff", muted: "#5b8fd8",
+        border: "#2a5ab8", accent: "#7fd4ff", radius: 0, mono: false
+      }
+    },
+
+    // The Palace: smiley avatars in a room, saying the latest question and answer
+    // in cartoon balloons, with the full conversation in the log underneath
+    palace: {
+      style: "log", typing: "none", clock: 12,
+      me: "You", them: model => model,
+      title: () => "The Palace - Stupid Questions Mansion",
+      banner: (model, messages, options) => {
+        const say = message => escapeHtml(plainText(message.content).replace(/\s+/g, " ").slice(0, 150))
+        const mine = messages.slice().reverse().find(message => message.role === "user")
+        const last = messages[messages.length - 1]
+
+        const myBalloon = mine ? `<div class="balloon${options.failed ? " shout" : ""}"><span>${say(mine)}</span></div>` : ""
+        const theirBalloon = options.typing
+          ? '<div class="balloon think"><span>. . .</span></div>'
+          : (last && last.role === "assistant" ? `<div class="balloon"><span>${say(last)}</span></div>` : "")
+
+        return [
+          '<div class="room"><div class="floor"></div><div class="window"></div><div class="door"></div>',
+          `<div class="avatar them">${theirBalloon}<i>😎</i><b>${model}</b></div>`,
+          `<div class="avatar me">${myBalloon}<i>🙂</i><b>You</b></div>`,
+          '</div>'
+        ].join("")
+      },
+      intro: () => ["*** Welcome to the Stupid Questions Mansion."],
+      window: {
+        dark: false, bar: "#dddddd", barText: "#000000",
+        bg: "#dddddd", text: "#000000", muted: "#00000099",
+        border: "#888888", accent: "#333333", radius: 0, mono: false, field: "#ffffff"
+      }
+    },
+
+    // The Quake console
+    // fonts: .ttf files in fonts/ to embed in the page (see fontFaces)
+    quake: {
+      style: "log", typing: "cursor", clock: 24, teletype: "plain", prompt: "]", fonts: ["PressStart2P"],
+      me: "You", them: model => model,
+      title: () => "Console",
+      intro: () => ["execing quake.rc", "execing default.cfg", "execing config.cfg", "3 demo(s) in loop", "", "Stupid Questions initialized."],
+      footer: () => "<span>]<i></i></span><span>v1.09</span>",
+      window: {
+        dark: true, bar: "#2b1b0e", barText: "#e8c080",
+        bg: "#1a1008", text: "#f0f0f0", muted: "#a07840",
+        border: "#7a5a30", accent: "#e8a040", radius: 0, mono: true
+      }
+    },
+
+    // A Usenet newsreader: every message is an article, and answers quote the question
+    usenet: {
+      style: "log", typing: "text", clock: 24,
+      me: "You", them: model => model,
+      title: () => "alt.stupid.questions",
+      banner: (model, messages) => `<span>alt.stupid.questions</span><span>${messages.length} article${messages.length === 1 ? "" : "s"}</span>`,
+      footer: () => "n)ext  p)rev  r)eply  f)ollowup  k)ill  q)uit",
+      render: (message, index, messages) => {
+        const mine = message.role === "user"
+        const question = mine ? message : (messages.slice(0, index).reverse().find(earlier => earlier.role === "user") || message)
+        const subject = escapeHtml(plainText(question.content).replace(/\s+/g, " ").slice(0, 60))
+        const from = mine ? "You &lt;you@localhost&gt;" : `${escapeHtml(modelName())} &lt;oracle@stupid.questions&gt;`
+        const lines = text => escapeHtml(text).replace(/\n/g, "<br>")
+
+        const headers = [
+          `From: ${from}`,
+          "Newsgroups: alt.stupid.questions",
+          `Subject: ${mine ? "" : "Re: "}${subject}`,
+          `Date: ${new Date(message.time || Date.now()).toUTCString()}`
+        ].join("<br>")
+
+        if (mine) return `<div class="headers">${headers}</div><p>${lines(message.content)}</p>`
+
+        const quoted = question.content.split("\n").map(line => `&gt; ${escapeHtml(line)}`).join("<br>")
+
+        return [
+          `<div class="headers">${headers}</div>`,
+          `<p class="quote">You wrote:<br>${quoted}</p>`,
+          `<p>${lines(plainText(message.content))}</p>`,
+          `<p class="sig">-- <br>${escapeHtml(modelName())}<br>"There are no stupid questions."</p>`
+        ].join("")
+      },
+      window: {
+        dark: true, bar: "#000000", barText: "#c0c0c0",
+        bg: "#000000", text: "#c0c0c0", muted: "#808080",
+        border: "#808080", accent: "#c0c0c0", radius: 0, mono: true
+      }
+    },
+
+    omegle: {
+      style: "log", typing: "text", clock: 12,
+      me: "You", them: () => "Stranger",
+      title: () => "Talk to strangers!",
+      intro: () => ["You're now chatting with a random stranger. Say hi!"],
+      window: {
+        dark: false, bar: "#ffffff", barText: "#f47d20",
+        bg: "#e9f3fb", text: "#000000", muted: "#00000088",
+        border: "#b6d5ee", accent: "#2d8fd8", radius: 3, mono: false, field: "#ffffff"
       }
     },
 
@@ -544,6 +667,44 @@
     ].join("\n"))
   }
 
+  // ------------------------------------------------------------- Auto-close
+  //
+  // The window closes itself after sitting unused for the number of minutes
+  // set in the configuration (0 turns this off). "Used" means asking, getting
+  // an answer, typing, or switching theme: each of those calls touchActivity.
+  // While idle, the pulse runs slowly and loop-chat asks idleAction what to do.
+
+  const activityFile = () => `${envVar("alfred_workflow_cache")}/activity.txt`
+  const autoCloseMinutes = () => parseFloat(envVar("auto_close_minutes")) || 0
+
+  function touchActivity() {
+    writeFile(activityFile(), String(Date.now()))
+  }
+
+  // Pulse setting for a window that is waiting for you, not for an answer
+  function idlePulse() {
+    return { interval: autoCloseMinutes() > 0 ? 15 : 0 }
+  }
+
+  // What an idle window should do now: nothing (undefined), or close
+  function idleAction() {
+    const minutes = autoCloseMinutes()
+    if (minutes <= 0) return { pulse: { interval: 0 } }
+
+    const attributes = $.NSFileManager.defaultManager.attributesOfItemAtPathError(activityFile(), undefined)
+    if (attributes.isNil()) { touchActivity(); return undefined }
+
+    const idle = Date.now() - attributes.js["NSFileModificationDate"].js.getTime()
+    const limit = minutes * 60 * 1000
+
+    if (idle < limit) return undefined
+
+    // "finish" ends the window wherever it is shown. If it is somehow still
+    // here a couple of pulses later, close the window directly instead.
+    if (idle < limit + 40 * 1000) return { pulse: { interval: 15 }, finish: { args: [] } }
+    return { pulse: { interval: 0 }, functions: { ids: { mainWindow: "close" } } }
+  }
+
   // Combines two { id: properties } maps without losing either side's keys
   function mergeIds(first, second) {
     const merged = Object.assign({}, first)
@@ -627,11 +788,9 @@
     return html.join("")
   }
 
-  // Plain text for terminal themes. When animated, every character gets its
-  // own position (--i) so chat.css can switch them on one after another.
-  function teletypeHtml(markdown, animate) {
-    // A terminal has no bold or links, so the markdown markers come off
-    const text = markdown
+  // Strips markdown markers, for places that can only show plain text
+  function plainText(markdown) {
+    return markdown
       .replace(/^\s*```.*$/gm, "")
       .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1 ($2)")
       .replace(/\*\*|__|`/g, "")
@@ -639,6 +798,12 @@
       .replace(/^\s*#{1,6}\s+/gm, "")
       .replace(/\n{3,}/g, "\n\n")
       .trim()
+  }
+
+  // Plain text for terminal themes. When animated, every character gets its
+  // own position (--i) so chat.css can switch them on one after another.
+  function teletypeHtml(markdown, animate) {
+    const text = plainText(markdown)
 
     if (!animate) return `<p>${escapeHtml(text).replace(/\n/g, "<br>")}</p>`
 
@@ -666,6 +831,17 @@
     return `${date.getHours() % 12 || 12}:${minutes} ${date.getHours() < 12 ? "AM" : "PM"}`
   }
 
+  // Themes can name font files in fonts/. They are embedded in the page,
+  // since the web view has no folder of its own to load files from.
+  function fontFaces(names) {
+    return (names || []).map(name => {
+      const data = $.NSData.dataWithContentsOfFile(`fonts/${name}.ttf`)
+      if (data.isNil()) return ""
+
+      return `@font-face { font-family: "${name}"; src: url(data:font/ttf;base64,${data.base64EncodedStringWithOptions(0).js}) format("truetype"); }\n`
+    }).join("")
+  }
+
   // messages: the conversation, including a question still waiting for its answer
   // options.typing: show that the answer is being written
   // options.failed: mark the last question as not delivered
@@ -677,7 +853,7 @@
     const theme = THEMES[themeId]
     const model = escapeHtml(modelName())
     const names = { user: escapeHtml(theme.me), assistant: escapeHtml(theme.them(modelName())) }
-    const css = readFile("chat.css") || ""
+    const css = fontFaces(theme.fonts) + (readFile("chat.css") || "")
 
     const meta = (role, timestamp) =>
       `<span class="meta"><span class="time">${clock(timestamp, theme.clock)}</span> <span class="who">${names[role]}</span></span>`
@@ -685,8 +861,8 @@
     const row = (message, index) => {
       const mine = message.role === "user"
       const last = index === messages.length - 1
-      const classes = ["msg", mine ? "me" : "them", last ? "new" : "", mine && last ? "pending" : "", message.content.length <= 28 ? "short" : ""].join(" ")
-      const body = mine
+      const classes = ["msg", mine ? "me" : "them", last ? "new" : "", mine && last ? "pending" : "", message.content.length <= 28 ? "short" : "", message.content.length > 110 ? "long" : ""].join(" ")
+      const body = theme.render ? theme.render(message, index, messages) : mine
         ? `<p>${escapeHtml(message.content).replace(/\n/g, "<br>")}</p>`
         : (theme.teletype ? teletypeHtml(message.content, last && theme.teletype !== "plain") : markdownToHtml(message.content))
 
@@ -723,7 +899,7 @@
         pane(theirs.concat(options.typing ? typing : "", note))
       ].join("")
     } else {
-      const banner = theme.banner ? `<div id="banner">${theme.banner(model, messages)}</div>` : ""
+      const banner = theme.banner ? `<div id="banner">${theme.banner(model, messages, options)}</div>` : ""
       const rows = intro.concat(messages.map(row), options.typing ? typing : "", outro, failed, note)
 
       const backdrop = theme.backdrop ? theme.backdrop() : ""
@@ -744,6 +920,9 @@
     windowUpdate: windowUpdate,
     mergeIds: mergeIds,
     setTheme: setTheme,
+    touchActivity: touchActivity,
+    idlePulse: idlePulse,
+    idleAction: idleAction,
     soundFor: soundFor,
     prepareSoundsFolder: prepareSoundsFolder,
     currentThemeId: currentThemeId,

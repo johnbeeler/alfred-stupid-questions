@@ -285,7 +285,7 @@ Configure your LLM in the [Workflow’s Configuration](https://www.alfredapp.com
 
 Type `sq` followed by a question and press Return. A small chat window opens and the answer arrives as a message.
 
-* Type in the field at the bottom to ask a follow-up.
+* Type in the field at the bottom to ask a follow-up. It holds about three lines and wraps. Return sends; ⌥Return or ⇧Return starts a new line.
 * Press ⌘⇧C to copy the last answer.
 * Press ⌘T to switch theme for the open window. Set the theme for new windows in the configuration.
 * Close the window when you are done.
@@ -299,6 +299,8 @@ To add sounds for a theme, open the sounds folder:
 `~/Library/Application Support/Alfred/Workflow Data/com.stupidqs.alfredworkflow/sounds/`
 
 It has one folder per theme. Put `send.wav`, `receive.wav` or `error.wav` in a theme's folder (mp3, m4a, aiff and caf also work). The folder is created the first time you ask a question, and it survives reinstalling the workflow.
+
+The window closes itself after 10 minutes without use. Change that, or turn it off, with Auto-close in the configuration.
 
 Nothing is saved. Each launch starts from scratch.
 
@@ -517,10 +519,6 @@ Configure the [Hotkey](https://www.alfredapp.com/help/workflows/triggers/hotkey/
 						<string>pager</string>
 					</array>
 					<array>
-						<string>ImagiNation Network</string>
-						<string>tsn</string>
-					</array>
-					<array>
 						<string>WarGames (WOPR)</string>
 						<string>wargames</string>
 					</array>
@@ -559,6 +557,30 @@ Configure the [Hotkey](https://www.alfredapp.com/help/workflows/triggers/hotkey/
 					<array>
 						<string>RuneScape</string>
 						<string>runescape</string>
+					</array>
+					<array>
+						<string>Comic Chat</string>
+						<string>comicchat</string>
+					</array>
+					<array>
+						<string>Battle.net</string>
+						<string>battlenet</string>
+					</array>
+					<array>
+						<string>The Palace</string>
+						<string>palace</string>
+					</array>
+					<array>
+						<string>Quake Console</string>
+						<string>quake</string>
+					</array>
+					<array>
+						<string>Usenet</string>
+						<string>usenet</string>
+					</array>
+					<array>
+						<string>Omegle</string>
+						<string>omegle</string>
 					</array>
 					<array>
 						<string>Random each time</string>
@@ -616,6 +638,31 @@ Configure the [Hotkey](https://www.alfredapp.com/help/workflows/triggers/hotkey/
 		<dict>
 			<key>config</key>
 			<dict>
+				<key>defaultvalue</key>
+				<integer>10</integer>
+				<key>markercount</key>
+				<integer>13</integer>
+				<key>maxvalue</key>
+				<integer>60</integer>
+				<key>minvalue</key>
+				<integer>0</integer>
+				<key>onlystoponmarkers</key>
+				<true/>
+				<key>showmarkers</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Minutes of no use before the window closes itself. 0 keeps it open until you close it.</string>
+			<key>label</key>
+			<string>Auto-close</string>
+			<key>type</key>
+			<string>slider</string>
+			<key>variable</key>
+			<string>auto_close_minutes</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
 				<key>default</key>
 				<string>Answer in as few words as possible. Lead with the answer itself. No preamble, no caveats, no follow-up questions. Use a short list or code block only when the answer needs one.</string>
 				<key>required</key>
@@ -661,7 +708,7 @@ Configure the [Hotkey](https://www.alfredapp.com/help/workflows/triggers/hotkey/
 		</dict>
 	</array>
 	<key>version</key>
-	<string>1.0</string>
+	<string>1.1</string>
 	<key>webaddress</key>
 	<string>https://github.com/johnbeeler/alfred-stupid-questions</string>
 </dict>

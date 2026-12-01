@@ -55,7 +55,7 @@ function parseStream(streamString) {
 
 // Main
 function run() {
-  const { renderPage, soundFor } = eval(readFile("scripts/lib.js"))
+  const { renderPage, soundFor, touchActivity, idlePulse, idleAction } = eval(readFile("scripts/lib.js"))
 
   const cacheDir = envVar("alfred_workflow_cache")
   const chatFile = `${cacheDir}/chat.json`
@@ -66,6 +66,13 @@ function run() {
 
   const chat = JSON.parse(readFile(chatFile) || "[]")
   const streamString = readFile(streamFile) || ""
+
+  // No question is waiting for an answer, so this pulse is only the idle
+  // clock: close the window once it has gone unused for long enough.
+  if (chat.length === 0 || chat[chat.length - 1].role !== "user") {
+    const action = idleAction()
+    return action ? JSON.stringify(action) : undefined
+  }
 
   // answer: what the model wrote, possibly cut short or empty
   // note: small line under the chat explaining what went wrong, if anything
@@ -81,8 +88,10 @@ function run() {
     // Keep the exchange for follow-ups, or drop the unanswered question
     writeFile(chatFile, JSON.stringify(answered ? withAnswer : chat.slice(0, -1)))
 
+    touchActivity() // The auto-close clock starts from the answer arriving
+
     return JSON.stringify({
-      pulse: { interval: 0 },
+      pulse: idlePulse(),
       sound: soundFor(answered ? "receive" : "error"),
       variables: answered ? { stop_streaming: false, last_response: answer } : { stop_streaming: false },
       update: { ids: {

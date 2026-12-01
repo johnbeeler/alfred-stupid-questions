@@ -186,17 +186,37 @@ body {
 /* Start at the top like a real IM window, while long chats stay pinned to the newest line */
 .style-log .chat { margin-bottom: auto; }
 
-/* AIM */
+/* AIM: menu bar, sunken white chat pane on beige, button row and formatting strip */
 .t-aim {
   color-scheme: light;
-  --bg: #ffffff; --text: #000000; --muted: #666666; --link: #0000ee; --code-bg: #f0f0f0;
+  --bg: #ece9d8; --text: #000000; --muted: #666666; --link: #0000ee; --code-bg: #f0f0f0;
   font: 15px/1.3 "Times New Roman", Times, serif;
 }
-.t-aim #banner { padding: 3px 8px; background: #ece9d8; border-bottom: 1px solid #aca899; font: 11px Tahoma, Geneva, Verdana, sans-serif; color: #333; }
+.t-aim #banner { display: flex; gap: 14px; padding: 3px 9px 4px; background: #ece9d8; font: 12px Tahoma, Geneva, Verdana, sans-serif; color: #000000; }
+.t-aim .scroll { margin: 2px 7px 0; background: #ffffff; border: 2px solid; border-color: #716f64 #ffffff #ffffff #716f64; box-shadow: inset 1px 1px 0 #404040; }
+.t-aim .chat { padding: 5px 7px; }
+.t-aim .sys { margin-bottom: 2px; color: #2e7d1f; font-style: italic; }
+.t-aim .msg { margin-top: 1px; }
 .t-aim .who::after { content: ":"; }
 .t-aim .me .who { color: #ff0000; }
 .t-aim .them .who { color: #0000ff; }
 .t-aim .typingline { font: italic 12px Tahoma, Geneva, sans-serif; }
+.t-aim #footer { font: 11px Tahoma, Geneva, Verdana, sans-serif; color: #000000; }
+/* Warn, Block, Add Buddy, Talk, Get Info and the warning meter */
+.t-aim .buttons { display: flex; align-items: flex-end; gap: 10px; margin: 6px 7px 0; padding: 4px 8px 3px; border: 1px solid; border-color: #ffffff #aca899 #aca899 #ffffff; outline: 1px solid #aca899; }
+.t-aim .buttons span { text-align: center; white-space: nowrap; }
+.t-aim .buttons i { display: block; font-style: normal; font-size: 19px; line-height: 1.1; }
+.t-aim .buttons .gap { flex: 1; }
+.t-aim .buttons .meter { font-size: 10px; color: #555555; }
+.t-aim .buttons .meter b { display: block; width: 62px; height: 7px; margin: 0 auto 3px; border: 1px solid #404040; background: linear-gradient(90deg, #d40000 0 18%, #f0d000 18% 55%, #1c9a1c 55%); }
+/* A A | A A A | B I U | link */
+.t-aim .format { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 6px 7px 0; padding: 2px 0; border: 1px solid; border-color: #ffffff #aca899 #aca899 #ffffff; outline: 1px solid #aca899; font: 700 13px "Times New Roman", Times, serif; }
+.t-aim .format em { align-self: stretch; width: 0; border-left: 1px solid #aca899; border-right: 1px solid #ffffff; }
+.t-aim .format .fg { color: #0000ff; }
+.t-aim .format .bg { padding: 0 3px; background: #0000ff; color: #ffffff; }
+.t-aim .format .small { font-size: 10px; }
+.t-aim .format .big { font-size: 16px; }
+.t-aim .format .link { color: #0000ff; text-decoration: underline; font-family: Tahoma, Geneva, sans-serif; font-size: 11px; }
 
 /* ICQ */
 .t-icq {
@@ -447,39 +467,6 @@ body {
 .t-pager .status, .t-pager .note { padding: 0 10px; font-size: 11px; text-align: left; color: #1d2a16; white-space: normal; }
 
 @keyframes marquee { 0%, 12% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-/* ImagiNation Network: purple lobby, name buttons, portrait panel, grey chat box */
-.t-tsn {
-  color-scheme: light;
-  --bg: #9a78d0; --text: #000000; --muted: #3c2870; --link: #2a1a8a; --code-bg: rgba(0, 0, 0, 0.08);
-  --mono: 700 11px/1.35 Menlo, Monaco, "Courier New", monospace;
-  display: grid;
-  grid-template-columns: 1fr 116px;
-  grid-template-rows: auto 1fr;
-  gap: 6px;
-  padding: 6px;
-  font: 700 11px/1.4 Verdana, Geneva, sans-serif;
-  -webkit-font-smoothing: none;
-}
-/* People in the room */
-.t-tsn #banner { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; gap: 5px; min-height: 60px; align-content: flex-start; padding: 4px; border: 2px solid; border-color: #5a3c98 #c4a8f0 #c4a8f0 #5a3c98; }
-.t-tsn #banner span { padding: 2px 12px; background: #a8a0a8; color: #2c2438; border: 2px solid; border-color: #d8d0d8 #5c5460 #5c5460 #d8d0d8; }
-.t-tsn #banner .sel { background: #c0a8e8; }
-.t-tsn #banner .count { margin-left: auto; align-self: flex-end; background: #b8a0e0; }
-/* The chat box */
-.t-tsn .scroll { grid-column: 1; grid-row: 2; background: #c8c0c8; border: 2px solid; border-color: #3c2870 #e8e0e8 #e8e0e8 #3c2870; border-right: 16px solid #a89cb0; }
-.t-tsn .chat { padding: 6px 8px; }
-.t-tsn .sys { color: #000000; margin-bottom: 3px; }
-.t-tsn .msg { margin-top: 4px; }
-.t-tsn .who::after { content: ":"; }
-.t-tsn .me .who { color: #6a1a1a; }
-.t-tsn .them .who { color: #2a1a8a; }
-.t-tsn .typingline { color: #3c2870; }
-/* Portrait, character sheet and buttons */
-.t-tsn #footer { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 4px; padding: 5px; border: 2px solid; border-color: #c4a8f0 #5a3c98 #5a3c98 #c4a8f0; text-align: center; }
-.t-tsn #footer .portrait { padding: 10px 0; font-size: 50px; line-height: 1; background: linear-gradient(#2038a8, #4060d0); border: 2px solid #3c2870; }
-.t-tsn #footer .info { flex: 1; padding: 4px 2px; font-size: 10px; color: #1c1030; background: #b090e0; border: 2px solid; border-color: #5a3c98 #c4a8f0 #c4a8f0 #5a3c98; overflow-wrap: anywhere; }
-.t-tsn #footer .btn { padding: 2px 0; font-size: 10px; color: #1c1030; background: #8468c0; border: 2px solid; border-color: #c4a8f0 #3c2870 #3c2870 #c4a8f0; }
 
 /* Neopets: message board */
 .t-neopets {
@@ -740,3 +727,151 @@ body {
 .t-compuserve .status.failed { margin-top: 10px; font-size: 0; color: inherit; font-weight: 400; }
 .t-compuserve .status.failed::before { content: "% CB - Message not delivered"; font-size: 14px; }
 .t-compuserve .note { font-size: 11px; }
+
+/* Microsoft Comic Chat: a strip of panels, each with a character and a speech balloon */
+.t-comicchat {
+  color-scheme: light;
+  --bg: #ffffff; --text: #000000; --muted: #000000; --link: #0000cc; --code-bg: rgba(0, 0, 0, 0.07);
+  font: 13px/1.3 "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif;
+}
+.t-comicchat .chat { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+.t-comicchat .sys { grid-column: 1 / 3; padding: 6px 8px; background: #000000; color: #ffe94a; font-weight: 700; letter-spacing: 1px; text-align: center; }
+.t-comicchat .msg { position: relative; display: flex; flex-direction: column; min-height: 150px; margin: 0; padding: 8px 8px 0; border: 3px solid #000000; overflow: hidden; }
+.t-comicchat .msg.long { grid-column: 1 / 3; }
+.t-comicchat .msg:nth-of-type(4n + 1) { background: linear-gradient(#ffe9a8 62%, #d9b45c 62%); }
+.t-comicchat .msg:nth-of-type(4n + 2) { background: linear-gradient(#bfe3ff 62%, #6fa25a 62%); }
+.t-comicchat .msg:nth-of-type(4n + 3) { background: linear-gradient(#ffd0dc 62%, #b8789a 62%); }
+.t-comicchat .msg:nth-of-type(4n) { background: linear-gradient(#d4f5c4 62%, #8a8fb8 62%); }
+.t-comicchat .meta { display: none; }
+.t-comicchat .bubble { position: relative; display: block; padding: 7px 11px; background: #ffffff; border: 2px solid #000000; border-radius: 16px; text-transform: uppercase; }
+.t-comicchat .bubble > p:first-child { display: block; }
+/* The balloon's tail points down at whoever is talking */
+.t-comicchat .bubble::after { content: ""; position: absolute; bottom: -8px; width: 12px; height: 12px; background: #ffffff; border-right: 2px solid #000000; border-bottom: 2px solid #000000; transform: rotate(45deg) skew(12deg, 12deg); }
+.t-comicchat .me .bubble::after { left: 30px; }
+.t-comicchat .them .bubble::after { right: 30px; }
+.t-comicchat .msg::after { margin-top: auto; padding-top: 10px; font-size: 54px; line-height: 1; }
+.t-comicchat .me::after { content: "🙋"; align-self: flex-start; }
+.t-comicchat .them::after { content: "🤖"; align-self: flex-end; }
+.t-comicchat .bubble.typing { align-self: flex-end; background: #ffffff; }
+.t-comicchat .status, .t-comicchat .note { grid-column: 1 / 3; text-align: center; }
+
+/* Battle.net channel */
+.t-battlenet {
+  color-scheme: dark;
+  --bg: #00020e; --text: #ffffff; --muted: #ffff00; --link: #7fd4ff; --code-bg: rgba(127, 212, 255, 0.12);
+  font: 700 12px/1.4 Verdana, Geneva, sans-serif;
+  -webkit-font-smoothing: none;
+  background: radial-gradient(ellipse at 50% 0%, #0a1c4a 0%, #00020e 70%);
+}
+.t-battlenet #banner { display: flex; justify-content: space-between; margin: 6px 6px 0; padding: 3px 10px; color: #7fd4ff; background: linear-gradient(#16377c, #071a44); border: 2px solid; border-color: #5b8fd8 #0a1f52 #0a1f52 #5b8fd8; }
+.t-battlenet .scroll { margin: 4px 6px; background: rgba(0, 0, 0, 0.55); border: 2px solid; border-color: #0a1f52 #3a6cc8 #3a6cc8 #0a1f52; }
+.t-battlenet .chat { padding: 6px 8px; }
+.t-battlenet .sys { color: #ffff00; }
+.t-battlenet .msg { margin-top: 2px; }
+.t-battlenet .who::before { content: "<"; }
+.t-battlenet .who::after { content: ">"; }
+.t-battlenet .me .who { color: #00ffff; }
+.t-battlenet .them .who { color: #ffff00; }
+.t-battlenet .status.failed { font-size: 0; }
+.t-battlenet .status.failed::before { content: "That user is not logged on."; font-size: 12px; color: #ff3030; }
+.t-battlenet #footer { display: flex; gap: 4px; padding: 0 6px 6px; }
+.t-battlenet #footer span { flex: 1; padding: 3px 0; font-size: 10px; text-align: center; color: #7fd4ff; background: linear-gradient(#16377c, #071a44); border: 2px solid; border-color: #5b8fd8 #0a1f52 #0a1f52 #5b8fd8; }
+
+/* The Palace: a room with avatars and balloons above, the log below */
+.t-palace {
+  color-scheme: light;
+  --bg: #ffffff; --text: #000000; --muted: #555555; --link: #0000cc; --code-bg: #eeeeee;
+  font: 12px/1.35 Geneva, Verdana, sans-serif;
+}
+.t-palace .room { position: relative; height: 230px; overflow: hidden; border-bottom: 3px solid #000000; background: repeating-linear-gradient(90deg, #6d2f4f 0 18px, #7d3a5c 18px 36px); }
+.t-palace .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; border-top: 8px solid #3a2412; background: repeating-conic-gradient(#d8c7a0 0 25%, #8b6f47 0 50%) 0 0 / 44px 44px; }
+.t-palace .window { position: absolute; top: 14px; left: 50%; margin-left: 8px; width: 74px; height: 88px; border: 5px solid #e8dcc0; background: radial-gradient(circle at 68% 30%, #fff8c8 0 9px, transparent 10px), linear-gradient(#0c1440, #283a8c); box-shadow: inset 0 0 0 2px #3a2412; }
+.t-palace .door { position: absolute; top: 40px; left: 50%; margin-left: -78px; width: 62px; height: 104px; border: 4px solid #3a2412; border-bottom: 0; background: radial-gradient(circle at 82% 55%, #f0c040 0 3px, transparent 4px), linear-gradient(90deg, #7a4a22, #9a6030); }
+.t-palace .avatar { position: absolute; bottom: 12px; width: 70px; text-align: center; }
+.t-palace .avatar.them { left: 6%; }
+.t-palace .avatar.me { right: 6%; }
+.t-palace .avatar i { display: block; font-style: normal; font-size: 46px; line-height: 1.05; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.45)); }
+.t-palace .avatar.them i { filter: hue-rotate(70deg) drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.45)); }
+.t-palace .avatar b { display: inline-block; max-width: 110px; margin: 0 -20px; padding: 0 4px; background: rgba(0, 0, 0, 0.6); color: #ffffff; font-size: 10px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-palace .balloon { position: absolute; bottom: 100%; width: 43vw; max-width: 200px; margin-bottom: 8px; padding: 6px 9px; background: #ffffff; color: #000000; border: 2px solid #000000; border-radius: 14px; text-align: left; }
+/* Long answers are cut off here and shown in full in the log */
+.t-palace .balloon span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.t-palace .avatar.them .balloon { left: -10px; border-bottom-left-radius: 0; }
+.t-palace .avatar.me .balloon { right: -10px; border-bottom-right-radius: 0; }
+.t-palace .balloon.think { width: auto; border-style: dashed; font-weight: 700; white-space: nowrap; }
+.t-palace .balloon.shout { border-color: #cc0000; border-width: 3px; border-radius: 0; font-weight: 700; clip-path: polygon(0 8%, 6% 0, 14% 7%, 24% 0, 34% 7%, 46% 0, 56% 7%, 68% 0, 78% 7%, 90% 0, 100% 8%, 96% 30%, 100% 50%, 96% 72%, 100% 100%, 0 100%, 4% 72%, 0 50%, 4% 30%); padding-top: 12px; }
+.t-palace .chat { padding: 5px 8px; }
+.t-palace .sys { color: #555555; }
+.t-palace .msg { margin-top: 2px; }
+.t-palace .who::after { content: ":"; }
+.t-palace .them .who { color: #006600; }
+.t-palace .me .who { color: #000099; }
+
+/* Quake console: an 8x8 bitmap font in capitals, grey-brown on dark stone,
+   with chat lines in rust and the version number in the corner */
+.t-quake {
+  color-scheme: dark;
+  --bg: #1c1008; --text: #cdbfa8; --muted: #cdbfa8; --link: #c8703a; --code-bg: transparent;
+  --mono: 12px/1.34 "PressStart2P", Menlo, Monaco, monospace;
+  font: var(--mono);
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+  /* Mottled brown, like the console's stone texture */
+  background:
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.16) 0 3px, rgba(255, 190, 110, 0.04) 3px 7px, rgba(0, 0, 0, 0.09) 7px 12px),
+    radial-gradient(ellipse at 30% 20%, #4a2e16 0%, #2e1a0c 55%, #180c06 100%);
+}
+.t-quake .chat { padding: 8px 10px; }
+.t-quake .sys { color: #cdbfa8; }
+.t-quake .msg { margin-top: 0; }
+/* What you typed is echoed after the prompt. Answers are chat lines, in rust. */
+.t-quake .me { margin-top: 12px; }
+.t-quake .me .meta { display: none; }
+.t-quake .me .bubble > p:first-child::before { content: "]say "; }
+.t-quake .them { color: #c8703a; }
+.t-quake .them .meta { font-weight: 400; }
+.t-quake .who::after { content: ":"; }
+.t-quake .bubble a { text-decoration: none; }
+.t-quake .status.failed { font-size: 0; }
+.t-quake .status.failed::before { content: "Unknown command \"say\""; font-size: 12px; color: #cdbfa8; font-weight: 400; }
+.t-quake .note { font-size: 12px; text-align: left; }
+.t-quake #footer { display: flex; justify-content: space-between; align-items: flex-end; padding: 4px 10px 6px; border-bottom: 4px solid #6a4a24; }
+.t-quake #footer span:last-child { color: #b8763a; font-size: 16px; }
+.t-quake #footer i { display: inline-block; width: 12px; height: 12px; margin-left: 1px; vertical-align: text-bottom; background: #cdbfa8; animation: cursor 0.5s steps(1) infinite; }
+.t-quake .cursor { width: 12px; height: 12px; }
+
+/* Usenet newsreader */
+.t-usenet {
+  color-scheme: dark;
+  --bg: #000000; --text: #c0c0c0; --muted: #808080; --link: #55ffff; --code-bg: transparent;
+  --mono: 13px/1.4 Menlo, Monaco, "Courier New", monospace;
+  font: var(--mono);
+}
+.t-usenet #banner { display: flex; justify-content: space-between; padding: 1px 10px; background: #c0c0c0; color: #000000; }
+.t-usenet #footer { padding: 1px 10px; background: #c0c0c0; color: #000000; white-space: nowrap; }
+.t-usenet .chat { padding: 8px 10px; }
+.t-usenet .meta { display: none; }
+.t-usenet .msg { margin-top: 0; padding: 8px 0 10px; border-bottom: 1px dashed #555555; }
+.t-usenet .bubble, .t-usenet .bubble > p:first-child { display: block; }
+.t-usenet .bubble p { margin-top: 8px; }
+.t-usenet .headers { color: #55ffff; }
+.t-usenet .quote { color: #55ff55; }
+.t-usenet .sig { color: #808080; }
+.t-usenet .typingline { font-size: 13px; }
+
+/* Omegle */
+.t-omegle {
+  color-scheme: light;
+  --bg: #ffffff; --text: #000000; --muted: #555555; --link: #2d8fd8; --code-bg: #f3f3f3;
+  font: 14px/1.45 Arial, Helvetica, sans-serif;
+}
+.t-omegle .scroll { margin: 8px 8px 0; border: 1px solid #b6d5ee; border-radius: 6px; }
+.t-omegle .chat { padding: 8px 10px; }
+.t-omegle .sys { margin-bottom: 6px; color: #555555; font-weight: 700; font-size: 13px; }
+.t-omegle .msg { margin-top: 4px; }
+.t-omegle .who::after { content: ":"; }
+.t-omegle .me .who { color: #2d8fd8; }
+.t-omegle .them .who { color: #e0352b; }
+.t-omegle .typingline { font-size: 13px; }
+.t-omegle .status.failed { margin-top: 6px; font-size: 0; text-align: left; }
+.t-omegle .status.failed::before { content: "Stranger has disconnected."; font-size: 13px; font-weight: 700; color: #555555; }

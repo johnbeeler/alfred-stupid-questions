@@ -1,0 +1,9 @@
+#!/usr/bin/osascript -l JavaScript
+
+// Runs when you stop typing in the question field, so that a window you are
+// still using does not auto-close.
+
+function run() {
+  const source = $.NSString.stringWithContentsOfFileEncodingError("scripts/lib.js", $.NSUTF8StringEncoding, undefined).js
+  eval(source).touchActivity()
+}

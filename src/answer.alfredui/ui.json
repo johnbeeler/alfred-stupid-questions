@@ -40,6 +40,10 @@
     "play_sounds": {
       "src": "variable",
       "scriptenv": true
+    },
+    "auto_close_minutes": {
+      "src": "variable",
+      "scriptenv": true
     }
   },
   "variables": {
@@ -281,7 +285,7 @@
           "constraints": {
             "region": "bottom",
             "size": {
-              "height": 54
+              "height": 94
             }
           },
           "type": "view",
@@ -305,9 +309,7 @@
               "components": [
                 {
                   "constraints": {
-                    "region": "centre",
-                    "position": "left",
-                    "stretch": "horizontal"
+                    "region": "centre"
                   },
                   "id": "promptField",
                   "type": "textfield",
@@ -327,13 +329,22 @@
                     {
                       "triggers": "actioned",
                       "action": "{var:submit_prompt}"
+                    },
+                    {
+                      "triggers": "typingstopped",
+                      "action": {
+                        "type": "script",
+                        "src": "scripts/touch-activity"
+                      }
                     }
-                  ]
+                  ],
+                  "multiline": true,
+                  "linebreak": "wrap"
                 },
                 {
                   "constraints": {
                     "region": "right",
-                    "position": "centre"
+                    "position": "bottom"
                   },
                   "id": "submitPromptButton",
                   "type": "button",
@@ -363,6 +374,7 @@
         }
       ],
       "id": "rootView"
-    }
+    },
+    "id": "mainWindow"
   }
 }
